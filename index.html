@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HouseHaunt — Feed your house before it haunts you</title>
+<meta name="description" content="HouseHaunt turns home maintenance into a haunted house. Every system in your home is a creature; feed it its maintenance on time, or live with the haunting.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="candle-glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40"><path d="M6 26 L24 8 L42 26" fill="none" stroke="#e8b34b" stroke-width="3" stroke-linecap="round"/><path d="M12 24 V40 H36 V24" fill="none" stroke="#e8b34b" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="31" r="3.4" fill="#e8dcc3"/></svg>
+      </span>
+      <div>
+        <h1>HouseHaunt</h1>
+        <p class="tagline">Feed your house before it haunts you.</p>
+      </div>
+    </div>
+    <p class="header-note">Every system in your home is a creature. Do its upkeep and it sleeps.
+      Neglect it, and it starts with the scratching in the walls.</p>
+  </div>
+</header>
+
+<main>
+  <!-- House state banner -->
+  <section id="house-banner" class="house-banner mood-calm" aria-live="polite">
+    <div class="banner-text">
+      <h2 id="banner-headline">The house sleeps soundly.</h2>
+      <p id="banner-detail">All creatures are fed and calm.</p>
+    </div>
+    <div class="banner-counts" id="banner-counts" aria-label="Creatures by mood"></div>
+  </section>
+
+  <!-- The house, in cross-section -->
+  <section class="house-section" aria-label="Your house, in cross-section">
+    <h2 class="section-title">The House</h2>
+    <div class="house" id="house-view">
+      <div class="roof" aria-hidden="true"><div class="roof-ridge"></div></div>
+      <div class="floor floor-roofline">
+        <span class="floor-label">The Roofline</span>
+        <div class="room-slots" data-room="roofline"></div>
+      </div>
+      <div class="floor floor-attic">
+        <span class="floor-label">The Attic</span>
+        <div class="room-slots" data-room="attic"></div>
+      </div>
+      <div class="floor floor-main">
+        <span class="floor-label">The Main Floor</span>
+        <div class="room-slots room-slots-wide" data-room-group="main"></div>
+      </div>
+      <div class="floor floor-basement">
+        <span class="floor-label">The Basement</span>
+        <div class="room-slots" data-room="basement"></div>
+      </div>
+      <div class="foundation" aria-hidden="true"></div>
+    </div>
+    <p class="house-hint">Tap a creature in the house to find it below. The angrier it looks, the sooner it needs feeding.</p>
+  </section>
+
+  <!-- Creature cards -->
+  <section class="cards-section" aria-label="Your creatures">
+    <div class="cards-head">
+      <h2 class="section-title">The Household</h2>
+      <span class="cards-sub">Hungriest first.</span>
+    </div>
+    <div id="cards" class="cards"></div>
+    <p id="empty-state" class="empty-state" hidden>An empty house. No creatures, no hauntings — add your first system below.</p>
+  </section>
+
+  <!-- Add / summon a system -->
+  <section class="add-section" aria-label="Add a home system">
+    <h2 class="section-title">Summon a New Creature</h2>
+    <form id="add-form" class="add-form">
+      <label>Home system
+        <input name="name" required maxlength="60" placeholder="e.g. Furnace, Sump Pump, Deck">
+      </label>
+      <label>Creature name
+        <input name="creature" required maxlength="60" placeholder="e.g. Furnace Fiend">
+      </label>
+      <label>Room
+        <select name="room" id="room-select"></select>
+      </label>
+      <label>Its feeding (the maintenance task)
+        <input name="task" required maxlength="120" placeholder="e.g. Change the filter">
+      </label>
+      <label>Feed every (days)
+        <input name="intervalDays" type="number" min="1" max="3650" step="1" required placeholder="90">
+      </label>
+      <label>Last fed (last done)
+        <input name="lastDone" type="date" required>
+      </label>
+      <button type="submit" class="btn btn-primary">Summon it</button>
+    </form>
+  </section>
+
+  <section class="legend-section" aria-label="How moods work">
+    <h2 class="section-title">Reading the Signs</h2>
+    <div class="legend">
+      <div class="legend-item mood-calm"><strong>Calm</strong><span>More than 30 days until due. Fast asleep.</span></div>
+      <div class="legend-item mood-restless"><strong>Restless</strong><span>8 to 30 days out. Stirring in its sleep.</span></div>
+      <div class="legend-item mood-haunting"><strong>Haunting</strong><span>Due within the week. Scratching at the walls.</span></div>
+      <div class="legend-item mood-furious"><strong>Furious</strong><span>Due or overdue. The haunting is in earnest — neglected systems are how small upkeep becomes big repair bills.</span></div>
+    </div>
+    <div class="utility-row">
+      <button id="reset-demo" class="btn btn-ghost" type="button">Restore the demo house</button>
+      <button id="wipe" class="btn btn-ghost" type="button">Empty the house</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>HouseHaunt keeps your data in your own browser — no accounts, no servers, no one watching the house but you.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
