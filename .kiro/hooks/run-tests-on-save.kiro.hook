@@ -1,0 +1,1 @@
+{"action":{"command":"node tests/engine.test.js","type":"runCommand"},"description":"Run the HouseHaunt engine test suite whenever engine.js or the tests change, so a mood-threshold or date-math regression is caught at save time, not at demo time.","name":"run-tests-on-save","trigger":{"filePattern":"{engine.js,tests/*.js}","type":"fileEdited"},"version":"1.0"}
